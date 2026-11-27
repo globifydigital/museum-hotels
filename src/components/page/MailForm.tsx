@@ -24,29 +24,73 @@ type Props = {
   dark?: boolean;
 };
 
-/*
- * Enquiry form with floating labels. The site has no form backend yet, so submitting opens the visitor's e-mail app
- * with every answer filled in, addressed to the hotel. Swap `submit` for a fetch() to a form service later.
+/**
+ * Web3Forms access key (free, tied to museumhotelkochi@gmail.com). Set NEXT_PUBLIC_WEB3FORMS_KEY in .env.local and in
+ * the host's environment variables. It is a public key by design (it only names the destination inbox). While it is
+ * unset, the form falls back to opening the visitor's own e-mail app, so the site keeps working without it.
  */
+const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+
+type Status = "idle" | "sending" | "sent" | "mailto" | "error";
+
+/* Enquiry form with floating labels. Submissions are e-mailed to the hotel via Web3Forms; see ACCESS_KEY above. */
 export default function MailForm({ fields, subject, submitLabel, dark = false }: Props) {
   const id = useId();
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
   const today = new Date().toISOString().slice(0, 10);
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const value = (name: string) => String(data.get(name) ?? "").trim();
-    const lines = fields.map((f) => `${f.label}: ${value(f.name) || "-"}`);
     const subj = subject.replace(/\{(\w+)\}/g, (_, k: string) => value(k) || "General");
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(
-      lines.join("\n"),
-    )}`;
-    setSent(true);
+
+    // No service key yet → fall back to the visitor's own mail app so nothing silently breaks.
+    if (!ACCESS_KEY) {
+      const lines = fields.map((f) => `${f.label}: ${value(f.name) || "-"}`);
+      window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(
+        lines.join("\n"),
+      )}`;
+      setStatus("mailto");
+      return;
+    }
+
+    setStatus("sending");
+    data.set("access_key", ACCESS_KEY);
+    data.set("subject", subj);
+    data.set("from_name", "Ginger House website");
+    const replyTo = value("email");
+    if (replyTo) data.set("replyto", replyTo);
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
+      const json = await res.json();
+      if (json.success) {
+        form.reset();
+        setStatus("sent");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
+
+  const sending = status === "sending";
 
   return (
     <form className={`${styles.form} ${dark ? styles.dark : ""}`} onSubmit={submit}>
+      {/* Honeypot: real people never tick this hidden box; bots that fill every field are rejected by Web3Forms. */}
+      <input
+        type="checkbox"
+        name="botcheck"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ display: "none" }}
+      />
+
       <div className={styles.grid}>
         {fields.map((f) => {
           const fid = `${id}-${f.name}`;
@@ -89,15 +133,31 @@ export default function MailForm({ fields, subject, submitLabel, dark = false }:
       </div>
 
       <div className={styles.footer}>
-        <button type="submit" className={dark ? s.buttonGold : s.button}>
-          {submitLabel} <span className={s.arrow}>→</span>
+        <button
+          type="submit"
+          className={dark ? s.buttonGold : s.button}
+          disabled={sending}
+          aria-busy={sending}
+          style={sending ? { opacity: 0.6, cursor: "wait" } : undefined}
+        >
+          {sending ? "Sending…" : submitLabel}
+          {!sending && <span className={s.arrow}>→</span>}
         </button>
-        <p className={styles.note} role="status">
-          {sent ? (
+        <p className={styles.note} role="status" aria-live="polite">
+          {status === "sent" ? (
+            <>Thank you — your message has reached our team. We’ll be in touch at the e-mail you gave us.</>
+          ) : status === "error" ? (
+            <>
+              Sorry, something went wrong sending that. Please e-mail us directly at{" "}
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+            </>
+          ) : status === "mailto" ? (
             <>
               Your e-mail app should now open with your message ready to send. If it didn’t, write to us at{" "}
               <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
             </>
+          ) : ACCESS_KEY ? (
+            <>We usually reply within a day.</>
           ) : (
             <>Sends from your own e-mail app, to {CONTACT.email}.</>
           )}
