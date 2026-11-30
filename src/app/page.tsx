@@ -8,6 +8,12 @@ import Settings from "@/components/Settings";
 import RevealObserver from "@/components/RevealObserver";
 import Wellness from "@/components/Wellness";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function HomePage() {
   return (
     <>

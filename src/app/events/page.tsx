@@ -9,6 +9,7 @@ import PageHero from "@/components/page/PageHero";
 import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/events" },
   title: "Weddings & Events | Ginger House Museum Hotel, Fort Kochi",
   description:
     "Weddings, receptions, birthdays, meetings and family events at a heritage hotel on the Kochi waterfront, with banqueting, audio-visual equipment and a dedicated team.",

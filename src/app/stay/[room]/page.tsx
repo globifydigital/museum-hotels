@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const room = getRoom((await params).room);
   if (!room) return {};
   return {
+    alternates: { canonical: `/stay/${room.id}` },
     title: `${titleCase(room.name)} | Ginger House Museum Hotel, Fort Kochi`,
     description: `${room.tagline}. ${room.story.split(". ")[0]}.`,
   };

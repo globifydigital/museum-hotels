@@ -11,6 +11,7 @@ import PageHero from "@/components/page/PageHero";
 import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About Us | Ginger House Museum Hotel, Fort Kochi",
   description:
     "A heritage boutique hotel on the Kochi waterfront: a 120-year-old snake boat in the lobby, a courtyard from a Chettinad palace, and antiques in every room.",

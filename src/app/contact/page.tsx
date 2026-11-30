@@ -6,6 +6,7 @@ import PageHero from "@/components/page/PageHero";
 import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact Us | Ginger House Museum Hotel, Fort Kochi",
   description:
     "Ginger House Museum Hotel, Jew Street, Mattancherry, Kochi 682 002. Call +91 95262 13400 or e-mail museumhotelkochi@gmail.com.",

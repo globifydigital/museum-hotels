@@ -6,6 +6,7 @@ import PageHero from "@/components/page/PageHero";
 import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/gallery" },
   title: "Gallery | Ginger House Museum Hotel, Fort Kochi",
   description:
     "Photos of Ginger House Museum Hotel: heritage rooms, the antique-filled restaurant, the courtyard and infinity pool, celebrations and Fort Kochi.",

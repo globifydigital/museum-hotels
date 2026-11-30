@@ -11,6 +11,7 @@ import StayIntro from "@/components/stay/StayIntro";
 import { MEZZANINE } from "@/data/stay";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/stay" },
   title: "Rooms & Suites | Ginger House Museum Hotel, Fort Kochi",
   description:
     "Ten heritage rooms and suites, each with its own story: carved teak, antiques, lake-view balconies and an infinity pool over Vembanad lake.",

@@ -3,6 +3,9 @@
  * Entries marked `placeholder: true` have no content in the design yet.
  */
 
+/** Canonical site origin for metadata, sitemap and robots. Set NEXT_PUBLIC_SITE_URL to the live domain. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://museumhotel.co.in").replace(/\/$/, "");
+
 export type Link = { label: string; href: string };
 
 export const NAV_LINKS: Link[] = [
@@ -19,7 +22,8 @@ export const NAV_LINKS: Link[] = [
 
 /** Set NEXT_PUBLIC_BOOKING_URL to the booking engine URL to make "Book now" submit to it. */
 export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? "";
-export const MANAGE_RESERVATIONS_URL = process.env.NEXT_PUBLIC_MANAGE_RESERVATIONS_URL ?? "#";
+/** Falls back to the Contact page until a booking engine's manage-reservation URL is set. */
+export const MANAGE_RESERVATIONS_URL = process.env.NEXT_PUBLIC_MANAGE_RESERVATIONS_URL ?? "/contact";
 
 export type Room = {
   id: string;

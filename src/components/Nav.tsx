@@ -15,6 +15,24 @@ export default function Nav() {
   /** Page links ("/about") are marked current on their own page; section links ("/#restaurant") never are. */
   const current = (href: string) => (href === pathname ? "page" : undefined);
 
+  /*
+   * Make section links (e.g. "/stay#offer") reliable. When the target section is on the page we're already viewing,
+   * scroll to it ourselves — browsers (and Next) skip re-scrolling when the URL hash is unchanged, which is why
+   * clicking "Offers" again did nothing. For a section on a different page we let Next navigate and scroll on load.
+   */
+  const onNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setOpen(false);
+    const hash = href.indexOf("#");
+    if (hash === -1) return;
+    const path = href.slice(0, hash) || "/";
+    if (path !== pathname) return;
+    const el = document.getElementById(href.slice(hash + 1));
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", href);
+  };
+
   useEffect(() => {
     if (!open) return;
     document.documentElement.style.overflow = "hidden";
@@ -40,7 +58,12 @@ export default function Nav() {
 
         <nav className={styles.links} aria-label="Main">
           {NAV_LINKS.map((link) => (
-            <Link key={link.label} href={link.href} aria-current={current(link.href)}>
+            <Link
+              key={link.label}
+              href={link.href}
+              aria-current={current(link.href)}
+              onClick={(e) => onNavClick(e, link.href)}
+            >
               {link.label}
             </Link>
           ))}
@@ -70,7 +93,12 @@ export default function Nav() {
         inert={!open}
       >
         {NAV_LINKS.map((link) => (
-          <Link key={link.label} href={link.href} aria-current={current(link.href)} onClick={() => setOpen(false)}>
+          <Link
+            key={link.label}
+            href={link.href}
+            aria-current={current(link.href)}
+            onClick={(e) => onNavClick(e, link.href)}
+          >
             {link.label}
           </Link>
         ))}

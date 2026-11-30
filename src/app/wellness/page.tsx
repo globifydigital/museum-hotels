@@ -9,6 +9,7 @@ import SpaMenu from "@/components/wellness/SpaMenu";
 import WellnessIntro from "@/components/wellness/WellnessIntro";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/wellness" },
   title: "Ayurveda & Wellness | Ginger House Museum Hotel, Fort Kochi",
   description:
     "Ayurveda, yoga and rejuvenation therapy, with a spa menu of massages, facials and body treatments, at a heritage hotel on the Kochi waterfront.",

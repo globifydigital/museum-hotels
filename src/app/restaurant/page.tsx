@@ -10,6 +10,7 @@ import Showroom from "@/components/restaurant/Showroom";
 import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/restaurant" },
   title: "Ginger House Restaurant | Kerala Cuisine by the Water, Fort Kochi",
   description:
     "Authentic Kerala cuisine and the signature ginger tea, served by Kochi bay in a dining hall built entirely from antiques. Open to visitors and hotel guests.",

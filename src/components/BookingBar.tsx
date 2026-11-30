@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState, type FormEvent } from "react";
+import { CONTACT } from "@/data/contact";
 import { BOOKING_URL, MANAGE_RESERVATIONS_URL } from "@/data/site";
 import styles from "./BookingBar.module.css";
 
@@ -107,9 +108,11 @@ export default function BookingBar() {
       window.location.href = `${BOOKING_URL}${BOOKING_URL.includes("?") ? "&" : "?"}${params}`;
       return;
     }
-    setMessage(
-      `Online booking is not connected yet. Your request: ${toDisplay(checkIn)} to ${toDisplay(checkOut)}, ${adults} adult(s), ${childCount} child(ren), ${rooms} room(s).`,
-    );
+    // No booking engine yet: send the request as a pre-filled enquiry e-mail to the hotel.
+    const subject = `Booking enquiry: ${toDisplay(checkIn)} – ${toDisplay(checkOut)}`;
+    const body = `Check-in: ${toDisplay(checkIn)}\nCheck-out: ${toDisplay(checkOut)}\nAdults: ${adults}\nChildren: ${childCount}\nRooms: ${rooms}`;
+    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setMessage("Opening your e-mail app with your booking enquiry…");
   };
 
   return (

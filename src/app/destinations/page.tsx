@@ -8,6 +8,7 @@ import PageHero from "@/components/page/PageHero";
 import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/destinations" },
   title: "Destinations & Attractions | Ginger House Museum Hotel, Fort Kochi",
   description:
     "Fort Kochi and Mattancherry from Ginger House: the Dutch Palace, Santa Cruz Basilica, Kathakali, Chinese fishing nets, sunset boat rides and Jew Town on the doorstep.",
