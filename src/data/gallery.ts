@@ -10,6 +10,25 @@ export type GalleryCategory = Exclude<(typeof GALLERY_CATEGORIES)[number], "All"
 export type GalleryImage = { src: string; category: GalleryCategory; width: number; height: number; alt: string };
 
 export const GALLERY: GalleryImage[] = [
+  // New high-resolution photos from the hotel (Drive), newest first.
+  { src: "/images/gh-113-29.jpg", category: "Kochi", width: 2000, height: 1333, alt: "Sunset over the Vembanad backwaters from the hotel" },
+  { src: "/images/gh-109-06.jpg", category: "Rooms", width: 2000, height: 1333, alt: "A heritage suite panelled in carved teak with a four-poster bed" },
+  { src: "/images/gh-111-14.jpg", category: "Spaces", width: 1333, height: 2000, alt: "A hand-carved wooden rooster from the antique collection" },
+  { src: "/images/gh-113-01.jpg", category: "Rooms", width: 2000, height: 1333, alt: "The red Rhythm of Sea suite with a carved four-poster bed" },
+  { src: "/images/gh-113-31.jpg", category: "Spaces", width: 2000, height: 1333, alt: "The waterfront garden with loungers and Kerala sculptures" },
+  { src: "/images/gh-110-06.jpg", category: "Rooms", width: 2000, height: 1333, alt: "A golden suite beneath a carved teak ceiling" },
+  { src: "/images/gh-112-15.jpg", category: "Spaces", width: 1333, height: 2000, alt: "A painted winged-horse carving" },
+  { src: "/images/gh-113-30.jpg", category: "Kochi", width: 2000, height: 1333, alt: "The lake and Kochi shoreline at dusk from the veranda" },
+  { src: "/images/gh-111-12.jpg", category: "Rooms", width: 1333, height: 2000, alt: "A mustard suite with a carved headboard and peacock linen" },
+  { src: "/images/gh-111-16.jpg", category: "Spaces", width: 1333, height: 2000, alt: "An antique candlestick telephone on a writing desk" },
+  { src: "/images/gh-112-04.jpg", category: "Rooms", width: 2000, height: 1333, alt: "A teal-walled suite with a carved teak bed" },
+  { src: "/images/gh-110-17.jpg", category: "Spaces", width: 1333, height: 2000, alt: "A gilded brass medallion mounted on the wall" },
+  { src: "/images/gh-113-17.jpg", category: "Rooms", width: 1333, height: 2000, alt: "An onyx-walled bathroom with a hammered brass basin" },
+  { src: "/images/gh-112-17.jpg", category: "Spaces", width: 1333, height: 2000, alt: "A traditional Kerala mural" },
+  { src: "/images/gh-109-11.jpg", category: "Rooms", width: 2000, height: 1333, alt: "A teak-panelled suite with the bed on a raised platform" },
+  { src: "/images/gh-111-23.jpg", category: "Spaces", width: 1333, height: 2000, alt: "Peacock-embroidered cushions on a carved bed" },
+  { src: "/images/gh-113-20.jpg", category: "Spaces", width: 1333, height: 2000, alt: "An antique writing desk against a deep-red wall" },
+  { src: "/images/gh-111-20.jpg", category: "Spaces", width: 1333, height: 2000, alt: "An intricately carved wooden ceiling" },
   { src: "/images/stay-hero.jpg", category: "Rooms", width: 2000, height: 1333, alt: "A carved four-poster bed beneath an ornate teak ceiling" },
   { src: "/images/about-hero.jpg", category: "Spaces", width: 1800, height: 1180, alt: "A guest on the carved wooden balcony, looking over the garden to the water" },
   { src: "/images/restaurant-dining-room.jpg", category: "Dining", width: 1672, height: 941, alt: "The gilded dining room with chandeliers and carved pillars" },
