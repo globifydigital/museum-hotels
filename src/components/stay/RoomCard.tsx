@@ -19,7 +19,8 @@ export default function RoomCard({ room, index = 0, className = "", style }: Pro
         <span className={styles.hover}>View room</span>
       </Link>
       <div className={styles.body}>
-        <p className={styles.category}>{room.category}</p>
+        {/* A blank line keeps uncategorised rooms aligned with the rest of the grid. */}
+        <p className={styles.category}>{room.category ?? " "}</p>
         <h3 className={styles.title}>
           <Link href={roomHref(room.id)}>{name}</Link>
         </h3>

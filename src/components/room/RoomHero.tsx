@@ -35,8 +35,7 @@ export default function RoomHero({ room }: { room: StayRoom }) {
           </nav>
 
           <p className={styles.eyebrow}>
-            {room.category}
-            {room.floor ? ` · ${room.floor}` : ""}
+            {[room.category, room.floor].filter(Boolean).join(" · ")}
           </p>
           <MaskedTitle lines={[name]} className={styles.title} id="room-title" start={0.3} />
           <p className={styles.tagline}>{room.tagline}</p>

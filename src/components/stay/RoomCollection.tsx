@@ -35,7 +35,7 @@ export default function RoomCollection() {
             >
               <Image src={FEATURED_ROOM.image} alt="" fill sizes="(max-width: 1199px) 100vw, 94vw" />
               <span className={styles.badge}>
-                {FEATURED_ROOM.category} · {FEATURED_ROOM.floor}
+                {[FEATURED_ROOM.category, FEATURED_ROOM.floor].filter(Boolean).join(" · ")}
               </span>
             </Link>
 

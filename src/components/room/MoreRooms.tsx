@@ -11,7 +11,7 @@ import styles from "./MoreRooms.module.css";
 const suggestions = (room: StayRoom) => {
   const i = ALL_STAY_ROOMS.findIndex((r) => r.id === room.id);
   const following = [...ALL_STAY_ROOMS.slice(i + 1), ...ALL_STAY_ROOMS.slice(0, i)];
-  const same = following.filter((r) => r.category === room.category);
+  const same = following.filter((r) => room.category && r.category === room.category);
   return [...same, ...following.filter((r) => !same.includes(r))].slice(0, 3);
 };
 

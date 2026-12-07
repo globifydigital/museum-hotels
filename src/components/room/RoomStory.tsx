@@ -49,7 +49,7 @@ export default function RoomStory({ room }: { room: StayRoom }) {
 
         <aside className={styles.aside} aria-label="Book this room">
           <div className={`${styles.card} reveal`} style={delay(250)}>
-            <p className={styles.cardEyebrow}>{room.category}</p>
+            {room.category && <p className={styles.cardEyebrow}>{room.category}</p>}
             <p className={styles.cardTitle}>{name}</p>
             <RoomSpecs room={room} />
             <ul className={styles.perks}>

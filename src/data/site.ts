@@ -40,22 +40,21 @@ export type Room = {
 };
 
 /*
- * King’s Chamber is the design’s copy. The other rooms come from the hotel’s current site
- * (museumhotel.co.in/stay and the room pages): every room sleeps 3 and has a king-sized bed; the
- * eight rooms other than King’s Chamber are on the mezzanine floor. Long descriptions are clamped
+ * Specs follow the hotel’s current site (museumhotel.co.in/stay and the room pages), the source of
+ * truth: every room sleeps 3 and has a king-sized bed, and no sizes are published. King’s Chamber
+ * is in the entryway; the other rooms are on the mezzanine floor. Long descriptions are clamped
  * to the panel in CSS.
  */
 const KINGS_CHAMBER: Room = {
   id: "kings-chamber",
   name: "KING'S CHAMBER",
-  floor: "Ground floor",
+  floor: "Entryway",
   image: "/images/room-kings-chamber.jpg",
   imageAlt: "King's Chamber: a carved teak four-poster bed, antique furniture and a painting in an arched niche",
   description:
     "The teakwood door is guarded by baby tuskers carved from teakwood with camel bone inlay. A Raja Ravi Varma painting welcomes you. The patio opens to a garden with relics. The bathroom is opulent, including a wall […]",
-  sleeps: "2",
-  size: "20 m²",
-  bed: "Super king",
+  sleeps: "3",
+  bed: "King",
 };
 
 const room = (r: Omit<Room, "sleeps" | "bed"> & Partial<Pick<Room, "sleeps" | "bed">>): Room => ({

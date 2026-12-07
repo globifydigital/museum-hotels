@@ -24,10 +24,11 @@ export const IN_ROOM = [
 
 export type InRoomIcon = (typeof IN_ROOM)[number]["icon"];
 
-export type RoomCategory = "Signature" | "Sea View" | "Deluxe" | "Royal Suite";
+/** The hotel groups its rooms into Royal Suite, Sea View and Deluxe; King’s Chamber and Travancore Palace carry no category on its site. */
+export type RoomCategory = "Sea View" | "Deluxe" | "Royal Suite";
 
 export type StayRoom = Room & {
-  category: RoomCategory;
+  category?: RoomCategory;
   tagline: string;
   /** The full description from the hotel's room page. */
   story: string;
@@ -38,7 +39,6 @@ type Details = Omit<StayRoom, keyof Room>;
 
 const DETAILS: Record<string, Details> = {
   "kings-chamber": {
-    category: "Signature",
     tagline: "The most illustrious room of the hotel",
     story:
       "The room’s teakwood door is guarded by baby tuskers carved out of teakwood and inlaid with camel bone. A painting by Raja Ravi Varma, one of India’s greatest artists, greets you as you enter. The room has a patio that opens into a garden filled with relics. The bathroom is unashamedly opulent, including a wall studded with Art Deco tiles made of 24-carat gold.",
@@ -59,7 +59,6 @@ const DETAILS: Record<string, Details> = {
     highlights: ["Mirror-framed teak ceiling", "Balcony over the lake", "Designer bathroom"],
   },
   "travancore-palace": {
-    category: "Deluxe",
     tagline: "A fine prototype of Kerala architecture",
     story:
       "Last, but certainly not least. Period glamour is evident in the ornate doors, the entryway ceiling and the bed-space ceiling. Along with the incredible antique furniture, this room stands as a fine prototype of Kerala architecture.",
