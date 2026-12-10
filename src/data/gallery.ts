@@ -71,7 +71,6 @@ export const GALLERY: GalleryImage[] = [
   { src: "/images/food-3.jpg", category: "Dining", width: 1219, height: 1290, alt: "Crisp onion fritters" },
   { src: "/images/gallery-r21.jpg", category: "Spaces", width: 500, height: 333, alt: "A guest on the veranda among flowering plants" },
   { src: "/images/dest-dutch-palace.jpg", category: "Kochi", width: 506, height: 426, alt: "The façade of the Mattancherry Dutch Palace" },
-  { src: "/images/room-royal-presidential-suite.jpg", category: "Rooms", width: 672, height: 447, alt: "Royal Presidential Suite: a king bed with red cushions" },
   { src: "/images/event-kathakali-figure.jpg", category: "Events", width: 767, height: 1024, alt: "A Kathakali figure in full costume in the courtyard" },
   { src: "/images/gallery-r22.jpg", category: "Dining", width: 500, height: 308, alt: "A table set with drinks and a Kerala meal" },
   { src: "/images/about-corridor.jpg", category: "Spaces", width: 500, height: 333, alt: "The long red-walled veranda" },

@@ -155,24 +155,14 @@ export const RHYTHM_OF_SEA_ROOMS: Room[] = [
   rhythmOfSea(113, "Rhythm of Sea, Room 113: a four-poster bed in a room of orange and red panelled walls with a painted wall hanging"),
 ];
 
-/** The suites and the Rhythm of Sea rooms, shown when “View All” expands the list. */
+/** The Royal Tharavad Suite and the Rhythm of Sea rooms, shown when “View All” expands the list. */
 export const MORE_ROOMS: Room[] = [
-  room({
-    id: "royal-presidential-suite",
-    name: "ROYAL PRESIDENTIAL SUITE",
-    floor: "",
-    image: "/images/room-royal-presidential-suite.jpg",
-    imageAlt: "Royal Presidential Suite: a king bed with red cushions, a carved wooden headboard and patterned tile floor",
-    description:
-      "Indulge in unparalleled luxury at the Royal Presidential Suite, a perfect blend of regal elegance and modern comfort. Featuring lavish interiors, exquisite furnishings, and personalized amenities, this suite promises a truly majestic stay.",
-  }),
   room({
     id: "royal-tharavad-suite",
     name: "ROYAL THARAVAD SUITE",
     floor: "",
     image: "/images/room-royal-tharavad-suite.jpg",
     imageAlt: "Royal Tharavad Suite: a king bed in a teak-panelled hall beneath a coffered ceiling and chandelier",
-    // The hotel’s page repeats the Presidential Suite copy; adapted here with this suite’s name.
     description:
       "Indulge in unparalleled luxury at the Royal Tharavad Suite, a perfect blend of regal elegance and modern comfort. Featuring lavish interiors, exquisite furnishings, and personalized amenities, this suite promises a truly majestic stay.",
   }),

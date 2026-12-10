@@ -95,13 +95,6 @@ const DETAILS: Record<string, Details> = {
       "Posh but never pompous; cosmopolitan without being showy. This sums up the living quarters behind the elegant teakwood double door: a bright room with pink walls and a light wood-panelled ceiling, complementing the dark wood floor. The modest, sophisticated decor includes a turn-post bed, an antique Indian chest bench and cane-woven furniture.",
     highlights: ["Turn-post bed", "Antique Indian chest bench", "Cane-woven furniture"],
   },
-  "royal-presidential-suite": {
-    category: "Royal Suite",
-    tagline: "Regal elegance, modern comfort",
-    story:
-      "Indulge in unparalleled luxury at the Royal Presidential Suite, a perfect blend of regal elegance and modern comfort. Featuring lavish interiors, exquisite furnishings and personalised amenities, this suite promises a truly majestic stay.",
-    highlights: ["Lavish interiors", "Exquisite furnishings", "Personalised amenities"],
-  },
   "royal-tharavad-suite": {
     category: "Royal Suite",
     tagline: "A truly majestic stay",
