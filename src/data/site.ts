@@ -136,7 +136,7 @@ export const ROOMS: Room[] = [
  * description, from the hotel: this is its short summary; the full text is the room-page story in stay.ts.
  */
 const RHYTHM_OF_SEA_DESCRIPTION =
-  "Directly facing the sea, our four Rhythm of Sea rooms (two lower-level and two upper-level) offer uninterrupted waterfront views paired with authentic heritage charm. Adorned with hand-carved four-poster teak beds, antique wooden chests, traditional murals and curated museum-grade curios, each room blends old-world Kerala elegance with modern luxury.";
+  "Directly facing the sea, our four Rhythm of Sea rooms (two ground-level and two wooden-walled upper-level rooms) offer uninterrupted waterfront views paired with authentic heritage charm. Adorned with hand-carved four-poster teak beds, antique wooden chests, traditional murals, and curated museum-grade curios, each room blends old-world Kerala craftsmanship with modern luxury.";
 
 const rhythmOfSea = (n: number, imageAlt: string): Room =>
   room({
