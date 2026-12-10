@@ -2,7 +2,7 @@
 
 import Image from "@/components/ui/Img";
 import Link from "next/link";
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { MORE_ROOMS, ROOMS } from "@/data/site";
 import { delay } from "@/lib/reveal";
 import styles from "./Rooms.module.css";
@@ -52,7 +52,8 @@ export default function Rooms() {
         STAY WITH US
       </h2>
 
-      <div className={`${styles.block} ${expanded ? styles.blockExpanded : ""}`}>
+      {/* "View All" grows the block by one tab row per extra room. */}
+      <div className={styles.block} style={{ "--extra": expanded ? MORE_ROOMS.length : 0 } as CSSProperties}>
         <div
           className={`${styles.tabs} reveal-stagger`}
           id={`${baseId}-tabs`}

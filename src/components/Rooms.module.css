@@ -13,18 +13,14 @@
   transform: translateX(calc(var(--u) * -1.1));
 }
 
-/* Tab list + stage, 733 tall, 105 below the heading. */
+/* Tab list + stage, 733 tall, 105 below the heading. "View All" sets --extra to the number of
+ * extra rooms: the block grows by that many tab rows and the stage stretches with it. */
 .block {
   --extra: 0;
   position: relative;
   height: calc(var(--u) * (736 + 91.83 * var(--extra)));
   margin-top: calc(var(--u) * 102.4);
   transition: height 0.7s var(--ease-out);
-}
-
-/* "View All": the block grows by two tab rows and the stage stretches with it. */
-.blockExpanded {
-  --extra: 2;
 }
 
 .tabs {
