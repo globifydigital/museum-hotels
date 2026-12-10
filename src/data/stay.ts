@@ -2,7 +2,7 @@
  * Stay page content, adapted from the hotel's current site (museumhotel.co.in/stay, the room pages and the home page's
  * offer and facilities blocks). Room names, photos and specs come from `ROOMS` / `MORE_ROOMS` in site.ts.
  */
-import { MORE_ROOMS, ROOMS, type Room } from "./site";
+import { MORE_ROOMS, RHYTHM_OF_SEA_ROOMS, ROOMS, type Room } from "./site";
 
 export const STAY_INTRO = {
   title: "Staying with us",
@@ -24,8 +24,11 @@ export const IN_ROOM = [
 
 export type InRoomIcon = (typeof IN_ROOM)[number]["icon"];
 
-/** The hotel groups its rooms into Royal Suite, Sea View and Deluxe; King’s Chamber and Travancore Palace carry no category on its site. */
-export type RoomCategory = "Sea View" | "Deluxe" | "Royal Suite";
+/**
+ * The hotel groups its rooms into Royal Suite, Sea View and Deluxe, plus the new Rhythm of Sea rooms;
+ * King’s Chamber and Travancore Palace carry no category on its site.
+ */
+export type RoomCategory = "Sea View" | "Deluxe" | "Royal Suite" | "Rhythm of Sea";
 
 export type StayRoom = Room & {
   category?: RoomCategory;
@@ -108,6 +111,22 @@ const DETAILS: Record<string, Details> = {
   },
 };
 
+/* The four Rhythm of Sea rooms share the hotel's full description; the highlights follow its four points. */
+const RHYTHM_OF_SEA: Details = {
+  category: "Rhythm of Sea",
+  tagline: "Heritage rooms directly facing the sea",
+  story:
+    "Set directly along the waterfront with sweeping views of the sea and backwaters, the Rhythm of Sea collection offers four distinct heritage rooms: two on the lower level opening toward the relic-adorned waterside lawn, and two elevated on the upper level for panoramic views. Each room blends timeless Kerala craftsmanship with curated antiques and modern comfort: hand-carved wooden ceilings, traditional four-poster teakwood beds, vintage wooden chests, rare regional artwork, murals and antique brass accents. The rooms are styled in warm ochre, pastel sage and regal crimson wooden panelling, paired with handcrafted cane seating and intricate patterned or carpeted flooring. Each has air-conditioning, a flat-screen TV, plush bedding, a seating and work nook, and a spacious modern en-suite bathroom.",
+  highlights: [
+    "Hand-carved ceilings & four-poster teak beds",
+    "Ochre, sage & crimson wood panelling",
+    "Sea-facing, beside the heritage garden",
+    "En-suite bathroom, AC & flat-screen TV",
+  ],
+};
+
+for (const r of RHYTHM_OF_SEA_ROOMS) DETAILS[r.id] = RHYTHM_OF_SEA;
+
 const toStay = (room: Room): StayRoom => ({ ...room, ...DETAILS[room.id] });
 
 /** King's Chamber, shown on its own as the featured room. */
@@ -123,7 +142,7 @@ export const getRoom = (id: string) => ALL_STAY_ROOMS.find((r) => r.id === id);
 
 export const roomHref = (id: string) => `/stay/${id}`;
 
-export const ROOM_FILTERS: ("All" | RoomCategory)[] = ["All", "Sea View", "Deluxe", "Royal Suite"];
+export const ROOM_FILTERS: ("All" | RoomCategory)[] = ["All", "Sea View", "Deluxe", "Royal Suite", "Rhythm of Sea"];
 
 export const MEZZANINE = {
   eyebrow: "The mezzanine",

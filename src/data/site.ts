@@ -131,7 +131,31 @@ export const ROOMS: Room[] = [
   }),
 ];
 
-/** The two suites shown when “View All” expands the list. */
+/*
+ * Rhythm of Sea: four separate rooms (110–113), photographed in the hotel's new shoot. They share one
+ * description, from the hotel: this is its short summary; the full text is the room-page story in stay.ts.
+ */
+const RHYTHM_OF_SEA_DESCRIPTION =
+  "Directly facing the sea, our four Rhythm of Sea rooms (two lower-level and two upper-level) offer uninterrupted waterfront views paired with authentic heritage charm. Adorned with hand-carved four-poster teak beds, antique wooden chests, traditional murals and curated museum-grade curios, each room blends old-world Kerala elegance with modern luxury.";
+
+const rhythmOfSea = (n: number, imageAlt: string): Room =>
+  room({
+    id: `rhythm-of-sea-${n}`,
+    name: `RHYTHM OF SEA – ROOM ${n}`,
+    floor: "",
+    image: `/images/room-rhythm-of-sea-${n}.jpg`,
+    imageAlt,
+    description: RHYTHM_OF_SEA_DESCRIPTION,
+  });
+
+export const RHYTHM_OF_SEA_ROOMS: Room[] = [
+  rhythmOfSea(110, "Rhythm of Sea, Room 110: a four-poster bed under a carved teak canopy, with lotus cushions and antique wall panels"),
+  rhythmOfSea(111, "Rhythm of Sea, Room 111: a carved teak ceiling over a bed with peacock cushions and a painted panel on yellow walls"),
+  rhythmOfSea(112, "Rhythm of Sea, Room 112: a carved four-poster bed against green and cream panelled walls with a large painting"),
+  rhythmOfSea(113, "Rhythm of Sea, Room 113: a four-poster bed in a room of orange and red panelled walls with a painted wall hanging"),
+];
+
+/** The suites and the Rhythm of Sea rooms, shown when “View All” expands the list. */
 export const MORE_ROOMS: Room[] = [
   room({
     id: "royal-presidential-suite",
@@ -147,11 +171,12 @@ export const MORE_ROOMS: Room[] = [
     name: "ROYAL THARAVAD SUITE",
     floor: "",
     image: "/images/room-royal-tharavad-suite.jpg",
-    imageAlt: "Royal Tharavad Suite: a draped four-poster bed against warm ochre walls",
+    imageAlt: "Royal Tharavad Suite: a king bed in a teak-panelled hall beneath a coffered ceiling and chandelier",
     // The hotel’s page repeats the Presidential Suite copy; adapted here with this suite’s name.
     description:
       "Indulge in unparalleled luxury at the Royal Tharavad Suite, a perfect blend of regal elegance and modern comfort. Featuring lavish interiors, exquisite furnishings, and personalized amenities, this suite promises a truly majestic stay.",
   }),
+  ...RHYTHM_OF_SEA_ROOMS,
 ];
 
 export const FOOD_IMAGES = [

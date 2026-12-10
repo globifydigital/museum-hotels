@@ -75,7 +75,7 @@ export const GALLERY: GalleryImage[] = [
   { src: "/images/event-kathakali-figure.jpg", category: "Events", width: 767, height: 1024, alt: "A Kathakali figure in full costume in the courtyard" },
   { src: "/images/gallery-r22.jpg", category: "Dining", width: 500, height: 308, alt: "A table set with drinks and a Kerala meal" },
   { src: "/images/about-corridor.jpg", category: "Spaces", width: 500, height: 333, alt: "The long red-walled veranda" },
-  { src: "/images/room-royal-tharavad-suite.jpg", category: "Rooms", width: 647, height: 503, alt: "Royal Tharavad Suite: a draped four-poster bed against ochre walls" },
+  { src: "/images/room-royal-tharavad-suite.jpg", category: "Rooms", width: 2000, height: 1334, alt: "Royal Tharavad Suite: a king bed in a teak-panelled hall beneath a chandelier" },
   { src: "/images/dest-art-hub.jpg", category: "Kochi", width: 944, height: 531, alt: "Visitors outside a building covered in street art" },
   { src: "/images/event-kids-party.jpg", category: "Events", width: 1024, height: 683, alt: "Children gathered for a party in the decorated hall" },
   { src: "/images/gallery-r10.jpg", category: "Spaces", width: 500, height: 333, alt: "Hanging lamps along a dark corridor at night" },
