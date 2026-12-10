@@ -74,7 +74,7 @@ export const GALLERY: GalleryImage[] = [
   { src: "/images/gallery-r15.jpg", category: "Rooms", width: 500, height: 333, alt: "A guest reading in bed beneath a carved headboard" },
   { src: "/images/setting-great-dining.jpg", category: "Dining", width: 1552, height: 1013, alt: "Tables laid for dinner in the gilded hall" },
   { src: "/images/gallery-r24.jpg", category: "Spaces", width: 500, height: 279, alt: "The pool and courtyard at dusk" },
-  { src: "/images/room-lotus-sea-view.jpg", category: "Rooms", width: 675, height: 453, alt: "Lotus Sea View: a lotus-carved teak ceiling over a carved bed" },
+  { src: "/images/room-lotus-sea-view.jpg", category: "Rooms", width: 1532, height: 1027, alt: "Lotus Sea View: a lotus-carved teak ceiling over a carved bed" },
   { src: "/images/destination-kathakali.jpg", category: "Kochi", width: 1170, height: 1344, alt: "Two Kathakali performers on stage" },
   { src: "/images/gallery-r13.jpg", category: "Spaces", width: 500, height: 333, alt: "Brass lamps glowing against a red wall" },
   { src: "/images/restaurant-terrace.jpg", category: "Dining", width: 767, height: 1024, alt: "Grilled prawns served on the terrace by the water" },
