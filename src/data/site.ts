@@ -237,7 +237,53 @@ export const WELLNESS = [
 
 export type Faq = { question: string; answer: string; placeholder?: boolean };
 
-export const FAQS: Faq[] = [];
+/* Answers use only facts the hotel publishes (see contact.ts, stay.ts and the page data). */
+export const FAQS: Faq[] = [
+  {
+    question: "Where is Ginger House Museum Hotel located?",
+    answer:
+      "The hotel is in The Ginger House Building on Jew Street, Mattancherry, Kochi, Kerala 682 002. It sits on the waterfront, with the antique shops, spice stores and cafés of Jew Town right outside the door.",
+  },
+  {
+    question: "Why is it called a museum hotel?",
+    answer:
+      "The whole hotel is built and furnished with antiques: carved teak ceilings, four-poster beds, antique doors, murals and curios collected from across India. Almost every antique in the hotel is for sale through the Heritage Arts antique showroom.",
+  },
+  {
+    question: "What types of rooms are available?",
+    answer:
+      "There are 13 heritage rooms across four categories: Sea View rooms (King's Chamber, Lotus Sea View, Moon & Honey Sea View and Travancore Palace), Deluxe rooms (Rhythm of Malabar, Chettinad Mansion, Crown of Queen and Art Deco), the Royal Tharavad Suite, and four Rhythm of Sea rooms directly facing the sea.",
+  },
+  {
+    question: "Does the hotel have a restaurant?",
+    answer:
+      "Yes. The in-house Ginger House Restaurant serves authentic Kerala cuisine and ginger specialities in a hall built entirely from antique material, with views over the Kochi waters. It welcomes both hotel guests and visitors.",
+  },
+  {
+    question: "Is there a swimming pool?",
+    answer:
+      "Yes. The infinity pool sits beside a green living wall and looks out over the Kochi waterfront, a calm place for a leisurely swim.",
+  },
+  {
+    question: "Does the hotel offer Ayurveda and wellness treatments?",
+    answer: "Yes. Guests can enjoy Ayurveda, yoga and rejuvenation therapies during their stay.",
+  },
+  {
+    question: "Can I host a wedding or event at the hotel?",
+    answer:
+      "Yes. The hotel hosts weddings, receptions, birthdays and other celebrations, with banqueting, a gilded hall, the waterfront garden, audio-visual equipment and everything needed for a flawless occasion.",
+  },
+  {
+    question: "What attractions are near the hotel?",
+    answer:
+      "Jew Town, the Paradesi Synagogue and the Mattancherry Dutch Palace are close by, and Fort Kochi, with its Chinese fishing nets and Santa Cruz Cathedral Basilica, is a short trip away.",
+  },
+  {
+    question: "How can I book a room?",
+    answer:
+      "Call reservations on +91 95262 13400 or the front desk on 0484 221 3400, e-mail museumhotelkochi@gmail.com, or send an enquiry through the booking bar on this website.",
+  },
+];
 
 export const FOOTER_LINKS: Link[] = [
   { label: "Home", href: "/" },
