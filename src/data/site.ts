@@ -20,10 +20,14 @@ export const NAV_LINKS: Link[] = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-/** Set NEXT_PUBLIC_BOOKING_URL to the booking engine URL to make "Book now" submit to it. */
-export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? "";
-/** Falls back to the Contact page until a booking engine's manage-reservation URL is set. */
-export const MANAGE_RESERVATIONS_URL = process.env.NEXT_PUBLIC_MANAGE_RESERVATIONS_URL ?? "/contact";
+/**
+ * The hotel's eGlobe booking engine. "Book now" POSTs the stay dates here, as the hotel's eGlobe widget does
+ * (fields checkIn / ch_out / nights). Override with NEXT_PUBLIC_BOOKING_URL; set it empty to fall back to e-mail.
+ */
+const EGLOBE = "https://hotels.eglobe-solutions.com/gingerhousemuseum/booking";
+export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? `${EGLOBE}/detail`;
+export const MANAGE_RESERVATIONS_URL =
+  process.env.NEXT_PUBLIC_MANAGE_RESERVATIONS_URL ?? `${EGLOBE}/hotels/ginger-house-museum-hotel-kochi/my-bookings`;
 
 export type Room = {
   id: string;

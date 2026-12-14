@@ -17,6 +17,36 @@ const addDays = (iso: string, days: number) => {
   const [y, m, d] = iso.split("-").map(Number);
   return toIso(new Date(y, m - 1, d + days));
 };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** dd-Mmm-yyyy ("20-Dec-2026"), the date format the eGlobe booking engine expects. */
+const toEglobe = (iso: string) => {
+  const [y, m, d] = iso.split("-");
+  return `${d}-${MONTHS[Number(m) - 1]}-${y}`;
+};
+const nightsBetween = (from: string, to: string) => {
+  const [a, b] = [from, to].map((iso) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    return Date.UTC(y, m - 1, d);
+  });
+  return Math.round((b - a) / 86_400_000);
+};
+
+/* Sends the stay to the booking engine the way its own widget does: a top-level form POST. */
+const postToBookingEngine = (fields: Record<string, string>) => {
+  const form = document.createElement("form");
+  form.method = "post";
+  form.action = BOOKING_URL;
+  for (const [name, value] of Object.entries(fields)) {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = name;
+    input.value = value;
+    form.appendChild(input);
+  }
+  document.body.appendChild(form);
+  form.submit();
+};
+
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 type DateFieldProps = { label: string; placeholder: string; value: string; min?: string; onChange: (v: string) => void };
@@ -97,15 +127,14 @@ export default function BookingBar() {
     if (!checkIn) return setMessage("Please choose a check-in date.");
     if (!checkOut) return setMessage("Please choose a check-out date.");
     if (checkOut <= checkIn) return setMessage("Check-out must be after check-in.");
-    const params = new URLSearchParams({
-      checkin: checkIn,
-      checkout: checkOut,
-      adults: String(adults),
-      children: String(childCount),
-      rooms: String(rooms),
-    });
     if (BOOKING_URL) {
-      window.location.href = `${BOOKING_URL}${BOOKING_URL.includes("?") ? "&" : "?"}${params}`;
+      // Guests and rooms are chosen on the booking engine's own page; it takes only the dates.
+      setMessage("Taking you to our secure booking page…");
+      postToBookingEngine({
+        checkIn: toEglobe(checkIn),
+        ch_out: toEglobe(checkOut),
+        nights: String(nightsBetween(checkIn, checkOut)),
+      });
       return;
     }
     // No booking engine yet: send the request as a pre-filled enquiry e-mail to the hotel.
