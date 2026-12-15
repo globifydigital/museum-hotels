@@ -26,7 +26,7 @@ export default function About() {
             Blending history and traditional values, the Ginger House Museum Hotel combines luxury and the timeless
             appeal of heritage, with its warm ambience and indigenous architecture. Ginger House Museum Hotel’s
             advantageous location, Kochi, offers all the guest&apos;s easy access to the city’s biggest
-            hotspots.Ginger House Museum Hotel offers 8 spacious rooms categorized into Royal Suite, Sea View and
+            hotspots.Ginger House Museum Hotel offers 13 spacious rooms categorized into Royal Suite, Sea View and
             Deluxe, each one replete with luxury amenities to have the best stay in Kochi........
           </p>
         </div>
