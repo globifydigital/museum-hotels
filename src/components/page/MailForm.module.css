@@ -67,8 +67,19 @@ select.control:invalid {
   color: transparent;
 }
 
+/* The open list is drawn by the browser: give options their own colours so they stay readable on either theme. */
 select.control option {
   color: var(--ink);
+  background-color: var(--cream);
+}
+
+.dark select.control option {
+  color: var(--cream);
+  background-color: #1c1813;
+}
+
+select.control option:disabled {
+  color: var(--muted);
 }
 
 .label {
