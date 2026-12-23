@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useState, type FormEvent } from "react";
-import { CONTACT } from "@/data/contact";
 import { BOOKING_URL, MANAGE_RESERVATIONS_URL } from "@/data/site";
 import styles from "./BookingBar.module.css";
 
@@ -47,8 +46,6 @@ const postToBookingEngine = (fields: Record<string, string>) => {
   form.submit();
 };
 
-const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
-
 type DateFieldProps = { label: string; placeholder: string; value: string; min?: string; onChange: (v: string) => void };
 
 function DateField({ label, placeholder, value, min, onChange }: DateFieldProps) {
@@ -80,39 +77,15 @@ function DateField({ label, placeholder, value, min, onChange }: DateFieldProps)
   );
 }
 
-type SelectFieldProps = { label: string; value: number; options: number[]; chevron?: boolean; onChange: (v: number) => void };
-
-function SelectField({ label, value, options, chevron = true, onChange }: SelectFieldProps) {
-  const id = useId();
-  return (
-    <div className={styles.field}>
-      <label htmlFor={id} className={styles.label}>
-        {label}
-      </label>
-      <select
-        id={id}
-        className={`${styles.control} ${styles.select} ${chevron ? styles.chevron : ""}`}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-      >
-        {options.map((n) => (
-          <option key={n} value={n}>
-            {n}
-          </option>
-        ))}
-      </select>
-    </div>
-  );
-}
-
-/* Figma node 213:168 — frosted booking panel at the bottom of the hero. */
+/*
+ * Figma node 213:168: frosted booking panel at the bottom of the hero.
+ * Only the dates are sent: eGlobe confirmed its engine cannot receive adults, children or rooms, so guests choose
+ * those on the booking page itself (the hotel's own eGlobe widget has no guest fields either).
+ */
 export default function BookingBar() {
   const [today, setToday] = useState("");
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
-  const [adults, setAdults] = useState(1);
-  const [childCount, setChildCount] = useState(0);
-  const [rooms, setRooms] = useState(1);
   const [message, setMessage] = useState("");
 
   // Set on the client so the server render never disagrees about "today".
@@ -127,21 +100,12 @@ export default function BookingBar() {
     if (!checkIn) return setMessage("Please choose a check-in date.");
     if (!checkOut) return setMessage("Please choose a check-out date.");
     if (checkOut <= checkIn) return setMessage("Check-out must be after check-in.");
-    if (BOOKING_URL) {
-      // Guests and rooms are chosen on the booking engine's own page; it takes only the dates.
-      setMessage("Taking you to our secure booking page…");
-      postToBookingEngine({
-        checkIn: toEglobe(checkIn),
-        ch_out: toEglobe(checkOut),
-        nights: String(nightsBetween(checkIn, checkOut)),
-      });
-      return;
-    }
-    // No booking engine yet: send the request as a pre-filled enquiry e-mail to the hotel.
-    const subject = `Booking enquiry: ${toDisplay(checkIn)} – ${toDisplay(checkOut)}`;
-    const body = `Check-in: ${toDisplay(checkIn)}\nCheck-out: ${toDisplay(checkOut)}\nAdults: ${adults}\nChildren: ${childCount}\nRooms: ${rooms}`;
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setMessage("Opening your e-mail app with your booking enquiry…");
+    setMessage("Taking you to our secure booking page…");
+    postToBookingEngine({
+      checkIn: toEglobe(checkIn),
+      ch_out: toEglobe(checkOut),
+      nights: String(nightsBetween(checkIn, checkOut)),
+    });
   };
 
   return (
@@ -168,9 +132,6 @@ export default function BookingBar() {
             setMessage("");
           }}
         />
-        <SelectField label="ADULT" value={adults} options={range(1, 8)} chevron={false} onChange={setAdults} />
-        <SelectField label="CHILD" value={childCount} options={range(0, 6)} onChange={setChildCount} />
-        <SelectField label="ROOM" value={rooms} options={range(1, 8)} onChange={setRooms} />
         <div className={styles.buttons}>
           <button type="submit" className={styles.button}>
             BOOK NOW

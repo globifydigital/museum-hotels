@@ -27,7 +27,7 @@
   display: flex;
   flex-direction: column;
   gap: calc(var(--u) * 10);
-  width: calc(var(--u) * 204);
+  width: calc(var(--u) * 320);
 }
 
 .label {
@@ -41,7 +41,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  width: calc(var(--u) * 216);
+  width: 100%;
   height: calc(var(--u) * 48);
   border: 1px solid #777;
   border-radius: 4px;
@@ -84,19 +84,7 @@
   cursor: pointer;
 }
 
-.select {
-  appearance: none;
-  -webkit-appearance: none;
-  padding: 0 calc(var(--u) * 40) 0 calc(var(--u) * 18);
-  cursor: pointer;
-}
 
-.chevron {
-  background-image: url("/icons/chevron-down.png");
-  background-repeat: no-repeat;
-  background-size: calc(var(--u) * 22) calc(var(--u) * 17);
-  background-position: right calc(var(--u) * 11) center;
-}
 
 .buttons {
   display: flex;
@@ -183,14 +171,7 @@
     background-position: right 12px center;
   }
 
-  .select {
-    padding: 0 40px 0 14px;
-  }
 
-  .chevron {
-    background-size: 18px 14px;
-    background-position: right 12px center;
-  }
 
   .buttons {
     grid-column: 1 / -1;
@@ -205,7 +186,7 @@
   }
 }
 
-/* Phones: dates side by side, guests / child / rooms in one row of three, buttons side by side. */
+/* Phones: the two dates side by side, then the two buttons side by side. */
 @media (max-width: 599px) {
   .panel {
     padding: 16px;
@@ -219,12 +200,6 @@
   .row > :nth-child(1),
   .row > :nth-child(2) {
     grid-column: span 3;
-  }
-
-  .row > :nth-child(3),
-  .row > :nth-child(4),
-  .row > :nth-child(5) {
-    grid-column: span 2;
   }
 
   .field {
@@ -247,14 +222,7 @@
     font-size: 12px;
   }
 
-  .select {
-    padding: 0 30px 0 12px;
-  }
 
-  .chevron {
-    background-size: 14px 11px;
-    background-position: right 10px center;
-  }
 
   .date {
     padding: 0 34px 0 10px;

@@ -22,12 +22,14 @@ export const NAV_LINKS: Link[] = [
 
 /**
  * The hotel's eGlobe booking engine. "Book now" POSTs the stay dates here, as the hotel's eGlobe widget does
- * (fields checkIn / ch_out / nights). Override with NEXT_PUBLIC_BOOKING_URL; set it empty to fall back to e-mail.
+ * (fields checkIn / ch_out / nights). eGlobe confirmed it cannot receive adults, children or rooms: guests choose
+ * those on the engine's own page.
  */
 const EGLOBE = "https://hotels.eglobe-solutions.com/gingerhousemuseum/booking";
-// The form action from the hotel's official eGlobe widget. Posting to `${EGLOBE}/detail` instead redirects and
-// drops the chosen dates, so guests would land on today's date whatever they picked.
-export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? `${EGLOBE}/hotels/ginger-house-museum-hotel-kochi`;
+// The booking link eGlobe confirmed (Dec 2026), and the form action in their updated widget. Deliberately NOT read
+// from an environment variable: a NEXT_PUBLIC_BOOKING_URL set on the host to `${EGLOBE}/detail` overrode it, and
+// /detail redirects and drops the chosen dates, so guests landed on today's date whatever they picked.
+export const BOOKING_URL = `${EGLOBE}/hotels/ginger-house-museum-hotel-kochi`;
 export const MANAGE_RESERVATIONS_URL =
   process.env.NEXT_PUBLIC_MANAGE_RESERVATIONS_URL ?? `${EGLOBE}/hotels/ginger-house-museum-hotel-kochi/my-bookings`;
 
