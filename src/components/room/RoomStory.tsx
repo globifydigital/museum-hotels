@@ -1,4 +1,5 @@
 import { CONTACT, enquiryHref } from "@/data/contact";
+import { BOOKING_URL } from "@/data/site";
 import type { StayRoom } from "@/data/stay";
 import { delay } from "@/lib/reveal";
 import { titleCase } from "@/lib/text";
@@ -66,11 +67,12 @@ export default function RoomStory({ room }: { room: StayRoom }) {
                 Valet parking
               </li>
             </ul>
-            <a href={enquiryHref(`Booking enquiry: ${name}`)} className={`${s.button} ${styles.cta}`}>
-              Enquire about this room <span className={s.arrow}>→</span>
+            <a href={BOOKING_URL} className={`${s.button} ${styles.cta}`}>
+              Book online <span className={s.arrow}>→</span>
             </a>
             <p className={styles.call}>
-              or call <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+              or <a href={enquiryHref(`Booking enquiry: ${name}`)}>enquire by e-mail</a> · call{" "}
+              <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
             </p>
           </div>
         </aside>

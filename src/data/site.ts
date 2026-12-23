@@ -25,7 +25,9 @@ export const NAV_LINKS: Link[] = [
  * (fields checkIn / ch_out / nights). Override with NEXT_PUBLIC_BOOKING_URL; set it empty to fall back to e-mail.
  */
 const EGLOBE = "https://hotels.eglobe-solutions.com/gingerhousemuseum/booking";
-export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? `${EGLOBE}/detail`;
+// The form action from the hotel's official eGlobe widget. Posting to `${EGLOBE}/detail` instead redirects and
+// drops the chosen dates, so guests would land on today's date whatever they picked.
+export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? `${EGLOBE}/hotels/ginger-house-museum-hotel-kochi`;
 export const MANAGE_RESERVATIONS_URL =
   process.env.NEXT_PUBLIC_MANAGE_RESERVATIONS_URL ?? `${EGLOBE}/hotels/ginger-house-museum-hotel-kochi/my-bookings`;
 

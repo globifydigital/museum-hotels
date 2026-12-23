@@ -1,6 +1,7 @@
 import Image from "@/components/ui/Img";
 import Link from "next/link";
 import { enquiryHref } from "@/data/contact";
+import { BOOKING_URL } from "@/data/site";
 import { ALL_STAY_ROOMS, type StayRoom } from "@/data/stay";
 import { titleCase } from "@/lib/text";
 import Nav from "../Nav";
@@ -55,12 +56,12 @@ export default function RoomHero({ room }: { room: StayRoom }) {
           </ul>
 
           <div className={`${s.buttons} ${styles.buttons}`}>
-            <a href={enquiryHref(`Booking enquiry: ${name}`)} className={s.buttonGold}>
-              Enquire about this room <span className={s.arrow}>→</span>
+            <a href={BOOKING_URL} className={s.buttonGold}>
+              Book online <span className={s.arrow}>→</span>
             </a>
-            <Link href="/stay#rooms" className={`${s.buttonOutline} ${styles.ghost}`}>
-              All rooms
-            </Link>
+            <a href={enquiryHref(`Booking enquiry: ${name}`)} className={`${s.buttonOutline} ${styles.ghost}`}>
+              Enquire
+            </a>
           </div>
         </div>
 
